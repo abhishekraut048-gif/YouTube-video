@@ -1,0 +1,32 @@
+name: Render Cartoon Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Project
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Prepare Output Folder
+        run: mkdir -p out
+
+      - name: Render Cartoon Video
+        run: npm run render
+
+      - name: Upload MP4 Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-video
+          path: out/video.mp4
